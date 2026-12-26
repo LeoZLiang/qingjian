@@ -1,0 +1,11 @@
+package com.littledaybook.app;
+import android.app.*;
+import android.content.*;
+import java.util.Calendar;
+import org.json.*;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+public class ReminderReceiver extends BroadcastReceiver {
+ public static void schedule(Context c){String time=c.getSharedPreferences("reminders",0).getString("time","");PendingIntent pi=PendingIntent.getBroadcast(c,20,new Intent(c,ReminderReceiver.class).setAction("DAILY"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);am.cancel(pi);if(time.isEmpty())return;try{String[] p=time.split(":");Calendar cal=Calendar.getInstance();cal.set(Calendar.HOUR_OF_DAY,Integer.parseInt(p[0]));cal.set(Calendar.MINUTE,Integer.parseInt(p[1]));cal.set(Calendar.SECOND,0);if(cal.getTimeInMillis()<=System.currentTimeMillis())cal.add(Calendar.DAY_OF_YEAR,1);am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,cal.getTimeInMillis(),pi);}catch(Exception ignored){}}
+ @Override public void onReceive(Context c,Intent i){if("DAILY".equals(i.getAction())){NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);nm.createNotificationChannel(new NotificationChannel("diary","写日记提醒",NotificationManager.IMPORTANCE_DEFAULT));PendingIntent open=PendingIntent.getActivity(c,0,new Intent(c,MainActivity.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);String text="给今天留下一页。";try{String today=new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new java.util.Date());JSONArray events=new JSONArray(c.getSharedPreferences("reminders",0).getString("events","[]"));for(int j=0;j<events.length();j++){JSONObject e=events.getJSONObject(j);String date=e.optString("date");if(date.equals(today)||("yearly".equals(e.optString("repeat"))&&date.length()==10&&date.substring(5).equals(today.substring(5))))text="今天有值得纪念的日子，别忘了留下一份祝福。";}}catch(Exception ignored){}try{nm.notify(7,new Notification.Builder(c,"diary").setSmallIcon(android.R.drawable.ic_menu_edit).setContentTitle("晴笺 · 今日待记").setContentText(text).setContentIntent(open).setAutoCancel(true).build());}catch(SecurityException ignored){}}schedule(c);}
+}

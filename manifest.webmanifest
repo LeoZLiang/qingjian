@@ -1,0 +1,1 @@
+{"name": "晴笺", "short_name": "晴笺", "description": "一笺日常，晴雨皆记", "start_url": "./index.html", "display": "standalone", "background_color": "#f5f4ee", "theme_color": "#f5f4ee", "icons": [{"src": "assets/qingjian-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

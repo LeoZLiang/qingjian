@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=yes"/>
+<meta name="theme-color" content="#fae9d8"/><meta name="description" content="一本温柔又可靠的私人日记本，离线记录每一天。"/>
+<link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/svg+xml" href="assets/qingjian-mark.svg"/>
+<title>晴笺</title>
+<link rel="stylesheet" href="style.css"/><link rel="stylesheet" href="qingjian.css"/>
+</head><body>
+<div id="app">
+  <header class="topbar"><button class="icon-btn" id="menuButton" aria-label="菜单"><span class="brand-icon">✿</span></button><div class="brand"><strong>小新的日记本</strong><small>把日子慢慢珍藏</small></div><div class="top-right"><span id="headerDate"></span><button class="round-btn" id="topSearch" title="搜索">⌕</button></div></header>
+  <main id="main" aria-live="polite"></main>
+  <nav class="bottom-nav" id="nav" aria-label="主要导航">
+    <button data-nav="home"><span class="nav-icon">⌂</span><span>首页</span></button>
+    <button data-nav="calendar"><span class="nav-icon">▦</span><span>日历</span></button>
+    <button data-nav="editor" class="create-nav"><span class="plus">＋</span><span>写日记</span></button>
+    <button data-nav="library"><span class="nav-icon">▤</span><span>日记本</span></button>
+    <button data-nav="stats"><span class="nav-icon">◷</span><span>时光</span></button><button data-nav="me"><span class="nav-icon">☻</span><span>我的</span></button>
+  </nav>
+  <div id="modalRoot"></div><div id="toast" role="status"></div>
+</div>
+<div id="lockScreen" class="lock-screen hidden"><div class="lock-card"><div class="lock-emoji">🔒</div><h1>欢迎回来</h1><p>每一页心事，都值得被好好保护。</p><input id="unlockPin" type="password" inputmode="numeric" placeholder="请输入隐私密码"/><button class="primary full" id="unlockBtn">解锁日记</button><span id="unlockError" class="error-text"></span></div></div>
+<script src="app.js" defer></script><script src="complete.js" defer></script><script src="user-quotes.js" defer></script><script src="qingjian.js" defer></script><script src="bootstrap.js" defer></script>
+</body></html>
